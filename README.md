@@ -5,5 +5,5 @@ This repository contains a simplified linear advection model and one- and two-di
 
 **Background & Acknowledgements** 
 
-This repository is based on the course unit ATM315 Numerical Meteorology I provided by University of Helsinki. 
+This repository is based on the course unit ATM315 Numerical Meteorology I offered by University of Helsinki. 
 Dr. Madeleine Ekblom was the responsible teacher when I was taking this course in the first teaching period in 2024.
