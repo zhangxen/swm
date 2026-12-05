@@ -1,5 +1,5 @@
 % ==================================================================================================================================================
-% MAIN scripts of the exercise for two-dimensional shallow water model (TWODSW)
+% MAIN scripts
 % ==================================================================================================================================================
 % GIVEN parameter settings:
 params.idim = 99; % number of grid points on x-axis and on y-axis (square grid)
@@ -22,7 +22,7 @@ uv_z_range = [-5e-3 5e-3];
 h_color_range = [99.97 100.03]; % m
 h_z_range = [99.95 100.1];
 
-%% exercise 1. plot initial state, and run the model for 250 time steps, plot final state of (u, v, h)
+%% plot initial state, and run the model for 250 time steps, plot final state of (u, v, h)
 % initialize the grids, for convenience, grid is centered at x_0 = y_0 = 0
 half_len_x = ((params.idim - 1) / 2) * params.del_x; % scalar
 half_len_y = ((params.idim - 1) / 2) * params.del_y; % scalar
@@ -57,7 +57,7 @@ figure
 plot_field(x_mesh, y_mesh, h_yxt(:,:,end), "h", "m", h_color_range, h_z_range, params.ts);
 save_figure('sw2d_ex2-h')
 
-%% exercise 2. height field animation of 250 time steps
+%% height field animation of 250 time steps
 frames(params.ts + 1) = struct('cdata',[],'colormap',[]);
 
 figure('Visible','on')
@@ -77,15 +77,7 @@ open(video);
 writeVideo(video, frames);
 close(video);
 
-%% exercise 3. estimate wave propagation speed in the animation
-% At the end of the animation, the wave crest is about to reach the edges. 
-% Like what we did in estimating group speed in ONEDSW with the Hovmöller diagram, 
-% the speed in TWODSW can also be calculated with distance divided by time. 
-% Distance is the length from the center to the edge (490000 m) and time is 
-% the duration the wave crest first reaches the edge, which is about 
-% 250 Δt (250*50 = 12500 s), so speed is 490000/12500 = 39.2 m/s.
-
-%% exercise 4. final state distribution of the right-hand terms of the h-equation
+%% final state distribution of the right-hand terms of the h-equation
 % ∂h/∂t = -u ∂h/∂x - v ∂h/∂y - h (∂u/∂x + ∂v/∂y)
 % all terms are evaluated at the final state (last layer of u_yxt, v_yxt, h_yxt)
 [~, ~, h_tend] = shallow_water_tendency(u_yxt(:,:,end), v_yxt(:,:,end), h_yxt(:,:,end), params);
@@ -106,7 +98,7 @@ subplot(2,2,[2,4]); plot_tend_term(x_grid(2:end-1), y_grid(2:end-1), h_tend, ter
 
 save_figure('sw2d_ex3')
 
-%% exercise 5. plot convergence (divergence) and height field
+%% plot convergence (divergence) and height field
 layer_div = params.ts + 1; % layer shown; the original code used the final layer, set to 51 for the 50th time step
 u_t = u_yxt(:,:,layer_div);
 v_t = v_yxt(:,:,layer_div);
