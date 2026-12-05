@@ -1,3 +1,6 @@
-This repository contains a simplified linear advection model and one- and two-dimensional shallow water models implemented in MATLAB.
+shallow water model
 
-
+- spatial discretization
+- time integration
+- boundary conditions
+- numerical stability
