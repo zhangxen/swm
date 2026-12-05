@@ -1,5 +1,5 @@
 % ==================================================================================================================================================
-% MAIN scripts of the exercise for linear advection model
+% MAIN scripts
 % ==================================================================================================================================================
 % GIVEN parameter settings:
 params.idim = 99;
@@ -11,7 +11,7 @@ params.U_const = 10; % m/s
 h_0 = 10; % 10 m
 sigma = 100*1000; % 100 km
 
-%% exercise 1. initial height distribution
+%% initial height distribution
 % initialize the grids on x-axis, 
 % for convenience, grid is centered at x_0 = 0
 half_len = ((params.idim - 1) / 2) * params.del_x; % scalar
@@ -27,7 +27,7 @@ ylim([0 10]);
 
 save_figure("ex1")
 
-%% exercise 2. initial height tendency
+%% initial height tendency
 h_tend = height_tendency(h_init, params.del_x, params.U_const); % function height_tendency(h_t, del_x, U_const) is defined at the end
 
 figure
@@ -38,24 +38,7 @@ ylabel("∂h/∂t (m/s)");
 
 save_figure('ex2')
 
-%% exercise 3.1 run the model for 10 time steps applying constant b.c.; 
-% return a plot of h at the initial and final times (in the same plot).
-params.ts = 10; % total number of time steps
-h_tx = linear_advection_model(h_init, params, 'constant');
-
-figure
-fig_0 = plot(x_grid,h_tx(1,:));
-hold on
-fig_ts = plot(x_grid,h_tx(end,:));
-title("height distribution");
-xlabel("x (m)");
-ylabel("h (m)");
-ylim([0 10]);
-legend([fig_0,fig_ts],"initial","final")
-
-save_figure('ex3-1')
-
-%% exercise 3.2 run the model for 100 time steps applying constant b.c.; 
+%% run the model for 100 time steps applying constant b.c.; 
 % return a plot of h at the initial and final times (in the same plot).
 params.ts = 100;
 h_tx = linear_advection_model(h_init, params, 'constant');
@@ -72,7 +55,7 @@ legend([fig_0,fig_ts],"initial","final")
 
 save_figure('ex3-2')
 
-%% exercise 4.1 run the model for 100 time steps applying periodic b.c.; 
+%% run the model for 100 time steps applying periodic b.c.; 
 % return a plot of h at the initial and final times (in the same plot).
 params.ts = 100;
 h_tx = linear_advection_model(h_init, params, 'periodic');
@@ -89,7 +72,7 @@ legend([fig_0,fig_ts],"initial","final")
 
 save_figure('ex4-1')
 
-%% Exercise 4.2 make a long run so that the perturbation propagates many times around the grid. 
+%% make a long run so that the perturbation propagates many times around the grid. 
 % plot distribution of h at the initial time and after [320, 640, 960,…, 2880] time steps in the same plot.
 params.ts = 2880;
 h_tx = linear_advection_model(h_init, params, 'periodic');
