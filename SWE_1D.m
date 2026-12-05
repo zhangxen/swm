@@ -1,5 +1,5 @@
 % ==================================================================================================================================================
-% MAIN scripts of the exercise for one-dimensional shallow water model (ONEDSW)
+% MAIN scripts
 % ==================================================================================================================================================
 % GIVEN parameter settings:
 params.idim = 99;
@@ -15,7 +15,7 @@ H = 100; % m
 h_0 = 0.1; % m
 sigma_x = 50*1000; % 50 km
 
-%% exercise 1. initial state of horizontal speed (u, v) and height
+%% initial state of horizontal speed (u, v) and height:
 % initialize the grids on x-axis,
 % for convenience, grid is centered at x_0 = 0
 half_len = ((params.idim - 1) / 2) * params.del_x; % scalar
@@ -29,7 +29,8 @@ plot_uvh(x_grid, u_init, v_init, h_init, 0);
 
 save_figure('sw_ex1')
 
-%% exercise 2. run the model for 10000 time steps applying periodic b.c. and return a plot of the final state of (u, v, h).
+%% comparing the boundary conditions:
+% run the model for 10000 time steps applying periodic b.c. and return a plot of the final state of (u, v, h).
 params.ts = 10000; % total number of time steps
 [u_tx, v_tx, h_tx] = shallow_water_model(u_init, v_init, h_init, params, 'periodic'); 
 
@@ -38,7 +39,7 @@ plot_uvh(x_grid, u_tx(end,:), v_tx(end,:), h_tx(end,:), params.ts);
 
 save_figure('sw_ex2')
 
-%% exercise 3. final state distribution of the right-hand terms of the h-equation
+%% final state distribution of the right-hand terms of the h-equation
 % ∂h/∂t = -u ∂h/∂x - v ∂H/∂y - h ∂u/∂x
 % all terms are evaluated at the final state (last row of u_tx, v_tx, h_tx)
 [~, ~, h_tend] = shallow_water_tendency(u_tx(end,:), v_tx(end,:), h_tx(end,:), params);
@@ -58,7 +59,7 @@ subplot(2,2,4); plot_term(x_grid(2:end-1), term_h_dudx, "$-h\frac{\partial{u}}{\
 
 save_figure('sw_ex3')
 
-%% exercise 4. animate the time evolution of (u, v, h)
+%% animation of the time evolution of (u, v, h)
 frame_step = 10; % one frame at every 10 time steps
 frame_rows = 1:frame_step:params.ts; % rows of u_tx, v_tx, h_tx used as frames
 frames(numel(frame_rows)) = struct('cdata',[],'colormap',[]);
@@ -96,7 +97,7 @@ xlim([0 params.ts]);
 
 save_figure('sw_ex5')
 
-%% exercise 6. Hovmöller diagram of height
+%% Hovmöller diagram of height
 % first 1000 time steps
 figure
 plot_hovmoller(x_grid, (0:1000)*params.del_t, h_tx(1:1001,:));
@@ -110,7 +111,7 @@ wave_speed = (0 - x_grid(1)) / ((row_idx - 1) * params.del_t)
 
 Cu = wave_speed * params.del_t / params.del_x % Courant number
 
-%% exercise 8. the length of time step for which ONEDSW seems to become unstable
+%% find the length of time step for which ONEDSW seems to become unstable
 params_test = params;
 del_t_test = params.del_t;
 while true
